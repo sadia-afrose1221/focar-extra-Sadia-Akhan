@@ -1,28 +1,18 @@
-from focar import move_forward, stop, turn_right
+from focar import blink_led, move_forward, stop, turn_right
 
 
-def main()
-    length_duration = 1.5
-    width_duration = 1.0
+def main():
+   
+    segments = [1.5, 1.0, 1.5, 1.0]
     turn_duration = 0.6
 
-    
-    move_forward(duration=length_duration)
-    stop(duration=1)
-    turn_right(duration=turn_duration)
-   
-    move_forward(duration=width_duration)
-    stop(duration=1)
-    turn_right(duration=turn_duration)
+    for index, side_duration in enumerate(segments):
+        move_forward(duration=side_duration)
+        stop(duration=1)
 
-   
-    move_forward(duration=length_duration)
-    stop(duration=1)
-    turn_right(duration=turn_duration)
-
-   
-    move_forward(duration=width_duration)
-    stop(duration=1)
+        if index < len(segments) - 1:
+            blink_led(times=3, interval=0.3)
+            turn_right(duration=turn_duration)
 
 
 if __name__ == "__main__":
