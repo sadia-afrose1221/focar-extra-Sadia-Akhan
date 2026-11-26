@@ -1,4 +1,4 @@
-from focar import blink_led, move_forward, stop, turn_right
+from focar import flash_led, move_forward, stop, turn_right
 
 
 def main():
@@ -11,7 +11,7 @@ def main():
         stop(duration=1)
 
         if index < len(segments) - 1:
-            blink_led(times=3, interval=0.3)
+            flash_led(times=3, interval=0.3)
             turn_right(duration=turn_duration)
 
 
