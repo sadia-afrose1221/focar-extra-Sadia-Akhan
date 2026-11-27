@@ -1,10 +1,9 @@
 from focar import flash_led, move_forward, stop, turn_right
-
-
 def main():
    
     segments = [1.5, 1.0, 1.5, 1.0]
     turn_duration = 0.6
+
 
     for index, side_duration in enumerate(segments):
         move_forward(duration=side_duration)
